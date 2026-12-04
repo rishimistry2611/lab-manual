@@ -1,4 +1,4 @@
-//MISTRY RISHI TARUNBHAI 
+//RISHI MISTRY 
 //IT-118
 //Experiment-2
 //Program-1
