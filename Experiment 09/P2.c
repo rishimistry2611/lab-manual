@@ -1,25 +1,27 @@
-//RISHI MISTRY 
+//RISHI MISTRY
 //ROLL NUMBER 118
+
 #include <stdio.h>
+#include <string.h> // Required for strcmp()
 
-#define NAME_LEN 60 // Maximum length for a product name
+#define NAME_LEN 60
 
-// Structure representing product information
+// Structure representing product details
 struct Product {
     int id;
     char name[NAME_LEN];
     float price;
 };
 
-// Helper to discard leftover characters in the input stream
+// Helper to flush remaining characters up to newline
 void clearInputBuffer(void) {
     int ch;
     while ((ch = getchar()) != '\n' && ch != EOF) {
-        // Consume characters until newline or EOF
+        // Clear buffer
     }
 }
 
-// Helper to strip trailing newline character read by fgets
+// Helper to remove trailing '\n' from fgets output
 void trimNewline(char *str) {
     int i = 0;
     while (str[i] != '\0') {
@@ -31,67 +33,83 @@ void trimNewline(char *str) {
     }
 }
 
-// Populates the array of products from user input
+// Reads n product entries from the user
 void inputProducts(struct Product products[], int n) {
     for (int i = 0; i < n; i++) {
         printf("\n--- Enter details for Product %d ---\n", i + 1);
 
-        // Read product ID
         printf("Enter Product ID: ");
         scanf("%d", &products[i].id);
-        clearInputBuffer(); // Prevent fgets from reading the leftover '\n'
+        clearInputBuffer();
 
-        // Read product name (supports spaces such as "Wireless Mouse")
         printf("Enter Product Name: ");
         fgets(products[i].name, NAME_LEN, stdin);
         trimNewline(products[i].name);
 
-        // Read product price
         printf("Enter Product Price: ");
         scanf("%f", &products[i].price);
     }
 }
 
-// Searches for a product by ID and prints its name and price if found
-void searchProductById(const struct Product products[], int n, int targetId) {
-    for (int i = 0; i < n; i++) {
-        // Check if current product's ID matches the requested ID
-        if (products[i].id == targetId) {
-            printf("\nProduct Found!\n");
-            printf("ID    : %d\n", products[i].id);
-            printf("Name  : %s\n", products[i].name);
-            printf("Price : %.2f\n", products[i].price);
-            return; // Exit function once match is found
+// Sorts products in ascending alphabetical order by name using bubble sort
+void sortProductsByName(struct Product products[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int swapped = 0; // Optimization flag to stop early if already sorted
+
+        for (int j = 0; j < n - 1 - i; j++) {
+            // strcmp returns > 0 when products[j].name comes alphabetically after products[j + 1].name
+            if (strcmp(products[j].name, products[j + 1].name) > 0) {
+                // Swap the entire Product struct elements
+                struct Product temp = products[j];
+                products[j] = products[j + 1];
+                products[j + 1] = temp;
+                swapped = 1;
+            }
+        }
+
+        // If no swaps occurred in a pass, the array is already sorted
+        if (!swapped) {
+            break;
         }
     }
+}
 
-    // Reached only if no product matched targetId
-    printf("\nProduct with ID %d was not found.\n", targetId);
+// Displays all products in a clean table format
+void displayProducts(const struct Product products[], int n) {
+    printf("\n======================================================\n");
+    printf("%-10s %-28s %-12s\n", "ID", "Product Name", "Price");
+    printf("======================================================\n");
+
+    for (int i = 0; i < n; i++) {
+        printf("%-10d %-28s %-12.2f\n",
+               products[i].id,
+               products[i].name,
+               products[i].price);
+    }
+
+    printf("======================================================\n");
 }
 
 int main(void) {
     int n;
 
-    // Ask user how many products they want to enter
     printf("Enter number of products: ");
     if (scanf("%d", &n) != 1 || n <= 0) {
         printf("Invalid number of products.\n");
         return 1;
     }
 
-    // Variable-length array (C99+) of Product structures
     struct Product products[n];
 
-    // Read all product records
+    // Step 1: Read product details
     inputProducts(products, n);
 
-    // Prompt for a product ID to search
-    int searchId;
-    printf("\nEnter Product ID to search: ");
-    scanf("%d", &searchId);
+    // Step 2: Sort products alphabetically by name
+    sortProductsByName(products, n);
 
-    // Perform search and display result
-    searchProductById(products, n, searchId);
+    // Step 3: Display sorted products
+    printf("\nProducts sorted alphabetically by name:");
+    displayProducts(products, n);
 
     return 0;
 }
