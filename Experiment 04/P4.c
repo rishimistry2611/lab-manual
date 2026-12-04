@@ -1,5 +1,5 @@
-//NISARG PATEL
-//IT-104
+//RISHI MISTRY 
+//IT-118
 //Experiment-4
 //Program-4
 //... Given number is Prime or not...
