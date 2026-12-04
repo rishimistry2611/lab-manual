@@ -1,32 +1,37 @@
-//RISHI MISTRI
-//IT-118
+//NISARG PATEL
+//IT-104
 //Experiment-4
-//Program-3
-//...Fibonacci series...
+//Program-4
+//... Given number is Prime or not...
 
 #include <stdio.h>
-
 int main()
 {
-    int n, a = 0, b = 1, c, i;
+    // declare varialbes
 
-     //ask to user how many febonacci terms they want
+    int n, i, term = 0;
 
-    printf("Enter number of terms: ");
+    // take number from user
+
+    printf("Enter a number: ");
     scanf("%d", &n);
 
-    printf("Fibonacci Series: ");
-
-    // generate fibonacci series with for loop
+      // find number is prime or not with for loop and if statment
 
     for(i = 1; i <= n; i++)
-    {
-        printf("%d ", a);
 
-        c = a + b;
-        a = b;
-        b = c;
+     // check weather i is a factorial of n
+        if(n % i == 0)
+        {
+            term++;
+        }
     }
+    // a prime number has exactly two factors : 1 and itself
+    if(term== 2)
+        printf("%d is a Prime Number", n);
+
+    else
+        printf("%d is Not a Prime Number", n);
 
     return 0;
 }
